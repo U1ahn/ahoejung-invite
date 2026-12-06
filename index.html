@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AHOEJUNG (아회정) — 청담 프라이빗 다이닝</title>
+
+<!-- 카카오톡 등 링크 미리보기용 OG 태그 — 사진 도착 후 og:image 만 교체 -->
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:title" content="AHOEJUNG (아회정) — 청담 프라이빗 다이닝">
+<meta property="og:description" content="최상급 한우와 제철 재료로 완성한 코스를, 청담의 프라이빗 룸에서 하루 단 두 팀에게만. 사람과 취향이 깊어지는 프라이빗 다이닝 아회정입니다.">
+<meta property="og:image" content="https://u1ahn.github.io/ahoejung-invite/img/hero.svg">
+<meta property="og:url" content="https://u1ahn.github.io/ahoejung-invite/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+
+<style>
+  :root{
+    --ink:#1F3D3A;
+    --mute:#4A4A4A;
+    --green:#2F5D57;
+    --mint:#A9D1CA;
+    --mint-soft:#EAF2F0;
+    --gold:#C0A369;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:84px; /* 하단 고정 버튼 공간 */
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  .wordmark{
+    font-family:'Cinzel', serif;
+    letter-spacing:.12em;
+  }
+
+  /* 1) 히어로 */
+  .hero{position:relative;width:100%;}
+  .hero img{width:100%;height:76vh;min-height:420px;object-fit:cover;}
+  .hero .cap{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:28px 24px 32px;
+    background:linear-gradient(to top, rgba(31,61,58,.78), rgba(31,61,58,0));
+    color:var(--white);
+  }
+  .hero .cap .brand{font-size:30px;}
+  .hero .cap .slogan{margin-top:8px;font-size:13px;letter-spacing:.08em;opacity:.92;}
+
+  section{padding:40px 24px;max-width:560px;margin:0 auto;}
+  h2{
+    font-size:14px;color:var(--green);letter-spacing:.14em;
+    margin:0 0 16px;text-transform:uppercase;
+  }
+
+  /* 2) 브랜드 소개 */
+  .intro p{line-height:1.8;font-size:15px;color:var(--mute);margin:0 0 14px;}
+  .intro p:last-child{margin-bottom:0;}
+
+  /* 3) 갤러리 */
+  .gallery{background:var(--mint-soft);}
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+  }
+  .gallery-grid a:first-child{grid-column:1 / -1;}
+  .gallery-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px;}
+  .gallery-grid a:first-child img{aspect-ratio:16/10;}
+
+  /* 4) 이용 안내 */
+  .info dl{margin:0;}
+  .info .row{
+    display:flex;justify-content:space-between;gap:16px;
+    padding:14px 0;border-bottom:1px solid #E6E8EC;font-size:14px;
+  }
+  .info .row:last-child{border-bottom:none;}
+  .info .row dt{color:var(--green);flex:0 0 auto;}
+  .info .row dd{margin:0;text-align:right;color:var(--mute);}
+
+  /* 5) 위치 */
+  .location .addr-box{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--mint-soft);border-radius:4px;padding:16px 18px;font-size:14px;
+  }
+  .copy-btn{
+    flex:0 0 auto;border:1px solid var(--green);background:none;color:var(--green);
+    border-radius:4px;padding:6px 12px;font-size:12px;cursor:pointer;
+  }
+  .copy-btn.copied{background:var(--green);color:var(--white);}
+  .map-btn{
+    display:block;text-align:center;margin-top:12px;padding:13px;
+    border:1px solid var(--ink);border-radius:4px;font-size:14px;text-decoration:none;
+  }
+
+  /* 6) 주차 */
+  .parking p{font-size:14px;color:var(--mute);margin:0;}
+
+  /* 7) 문의 */
+  .contact{text-align:center;}
+  .contact .tel{
+    display:inline-block;font-size:20px;letter-spacing:.04em;color:var(--ink);
+    text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;
+  }
+  .contact p{font-size:13px;color:var(--mute);margin-top:10px;}
+
+  footer{padding:28px 24px 100px;text-align:center;font-size:11px;color:#A3A6AB;}
+
+  /* 8) 하단 고정 예약 버튼 */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:var(--white);border-top:1px solid #E6E8EC;
+  }
+  .sticky-cta a{
+    display:block;text-align:center;padding:15px;border-radius:4px;
+    background:var(--ink);color:var(--white);font-size:15px;letter-spacing:.04em;
+    text-decoration:none;
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <img src="img/hero.svg" alt="AHOEJUNG 아회정">
+    <div class="cap">
+      <div class="brand wordmark">AHOEJUNG</div>
+      <div class="slogan">SHARED TASTE, DEEPER CONNECTIONS.</div>
+    </div>
+  </div>
+
+  <section class="intro">
+    <h2>About</h2>
+    <p>아회(雅會)는 조선시대 사대부와 지식인들이 취미와 풍류를 즐기며 서로의 관심사를 나누던, 자유롭고 사적인 모임이었습니다.</p>
+    <p>그 모임이 오늘, 리더들이 맛과 취향 그리고 삶을 나누는 프라이빗 다이닝 아회정으로 다시 열립니다.</p>
+    <p>청담의 두 개의 프라이빗 룸에서, 최상급 한우와 제철의 재료로 완성한 코스를 하루 단 두 팀에게만 선보입니다.</p>
+    <p>한 식탁에 마주 앉은 자리에서, 관계는 깊어지고 취향은 짙어집니다.</p>
+  </section>
+
+  <section class="gallery">
+    <h2>Space</h2>
+    <div class="gallery-grid" id="gallery"></div>
+  </section>
+
+  <section class="info">
+    <h2>Information</h2>
+    <div class="row"><dt>룸</dt><dd>4인룸(최대 6인) · 8인룸(최대 10인)</dd></div>
+    <div class="row"><dt>시간</dt><dd>18:00 – 22:00 (라스트오더 19:30)</dd></div>
+    <div class="row"><dt>메뉴</dt><dd>최상급 한우 · 제철 재료 셰프의 특선 코스</dd></div>
+    <div class="row"><dt>가격</dt><dd>1인 250,000원 (VAT 포함) · 주류 별도</dd></div>
+  </section>
+
+  <section class="location">
+    <h2>Location</h2>
+    <div class="addr-box">
+      <span id="addr">서울 강남구 도산대로96길 19-5 1층</span>
+      <button class="copy-btn" id="copyBtn" type="button">복사</button>
+    </div>
+    <a class="map-btn" href="https://naver.me/FnskvhX4" target="_blank" rel="noopener">네이버 지도에서 보기</a>
+  </section>
+
+  <section class="parking">
+    <h2>Parking</h2>
+    <p>무료 · 발렛 없음 · 매장 앞 주차</p>
+  </section>
+
+  <section class="contact">
+    <h2>Contact</h2>
+    <a class="tel" href="tel:0507-1348-7905">0507-1348-7905</a>
+    <p>예약 문의 · 평일 운영시간 중 가능합니다</p>
+  </section>
+
+  <footer>AHOEJUNG · 서울 강남구 도산대로96길 19-5 1층</footer>
+
+  <div class="sticky-cta">
+    <a href="https://app.catchtable.co.kr/ct/shop/ahoejung?from=share&amp;type=DINING" target="_blank" rel="noopener">예약하기</a>
+  </div>
+
+<script>
+  // 사진 교체·추가: gallery.json 목록만 바꾸면 이 영역이 자동으로 갱신됩니다.
+  fetch('gallery.json').then(r => r.json()).then(list => {
+    const el = document.getElementById('gallery');
+    el.innerHTML = list.map(item =>
+      `<a href="${item.src}" target="_blank" rel="noopener"><img src="${item.src}" alt="${item.alt || ''}" loading="lazy"></a>`
+    ).join('');
+  }).catch(() => {});
+
+  // 주소 복사
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const btn = document.getElementById('copyBtn');
+    const text = document.getElementById('addr').textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+    }
+    btn.textContent = '복사됨'; btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('copied'); }, 1500);
+  });
+</script>
+</body>
+</html>
