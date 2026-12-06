@@ -4,12 +4,13 @@
 
 ## 사진 교체·추가 방법 (코드 수정 불필요)
 
-1. 실제 사진 파일을 `img/` 폴더에 올린다 (예: `space-1.jpg`).
-2. `gallery.json`의 목록에서 `src` 값만 그 파일명으로 바꾸거나, 줄을 추가한다.
-3. 대표 이미지(히어로)는 `img/hero.svg`를 실제 사진 파일(`img/hero.jpg`)로 바꾸고,
-   `index.html`의 `<img src="img/hero.svg">` 와 `<meta property="og:image" ...>` 두 곳의 경로만
-   `img/hero.jpg`로 바꾼다. (카카오톡 미리보기는 캐시돼 있어 재공유 시 반영이 늦을 수 있음 —
-   필요하면 카카오 디버거로 캐시를 지운다: https://developers.kakao.com/tool/clear/og)
+1. 실제 사진 파일을 `img/` 폴더에 올린다 (예: `space-4.jpg`).
+2. `gallery.json`의 목록에서 `src` 값만 그 파일명으로 바꾸거나, 줄을 추가·삭제한다.
+   현재 1~3번은 실제 렌더링 사진(입구·10인룸·테라스 룸), 4~5번은 자리표시자(SVG)다.
+3. 대표 이미지(히어로)를 바꿀 때는 `img/hero.jpg`를 새 파일로 덮어쓰기만 하면 된다
+   (파일명이 같으면 `index.html`·OG 태그 수정이 전혀 필요 없음).
+   카카오톡 미리보기는 캐시돼 있어 재공유 시 반영이 늦을 수 있음 —
+   필요하면 카카오 디버거로 캐시를 지운다: https://developers.kakao.com/tool/clear/og
 
 ## 배포
 

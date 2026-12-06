@@ -1,7 +1,7 @@
 [
-  { "src": "img/gallery-1.svg", "alt": "아회정 공간 1" },
-  { "src": "img/gallery-2.svg", "alt": "아회정 공간 2" },
-  { "src": "img/gallery-3.svg", "alt": "아회정 공간 3" },
+  { "src": "img/space-1.jpg", "alt": "AHOEJUNG 입구" },
+  { "src": "img/space-2.jpg", "alt": "아회정 프라이빗 룸 — 10인 테이블" },
+  { "src": "img/space-3.jpg", "alt": "아회정 프라이빗 룸 — 테라스 전망" },
   { "src": "img/gallery-4.svg", "alt": "아회정 공간 4" },
   { "src": "img/gallery-5.svg", "alt": "아회정 공간 5" }
 ]
