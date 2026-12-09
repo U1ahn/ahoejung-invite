@@ -49,7 +49,8 @@
 
   /* 1) 히어로 */
   .hero{position:relative;width:100%;}
-  .hero img{width:100%;height:76vh;min-height:420px;object-fit:cover;}
+  /* 높이를 고정해 스크롤 때 주소창이 접히며 사진이 커지는 현상 방지 */
+  .hero img{width:100%;height:76vh;height:76svh;min-height:420px;object-fit:cover;}
   .hero .cap{
     position:absolute;left:0;right:0;bottom:0;
     padding:28px 24px 32px;
@@ -242,6 +243,10 @@
   }
 </script>
 <script>
+  // 첫 화면 높이로 히어로 사진 높이를 고정 (스크롤 중 확대·버벅임 방지)
+  const heroImg = document.querySelector('.hero img');
+  heroImg.style.height = Math.max(420, Math.round(window.innerHeight * 0.76)) + 'px';
+
   // 사진 슬라이드: gallery.json 목록만 바꾸면 사진이 교체·추가됩니다.
   const track = document.getElementById('track'), dots = document.getElementById('dots');
   const prev = document.getElementById('prev'), next = document.getElementById('next');
