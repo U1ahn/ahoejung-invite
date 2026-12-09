@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AHOEJUNG (아회정) — 청담 프라이빗 다이닝</title>
+<title>AHOEJUNG(아회정) 초대장.</title>
 
-<!-- 카카오톡 등 링크 미리보기용 OG 태그 — 사진 도착 후 og:image 만 교체 -->
+<!-- 카카오톡 등 링크 미리보기용 OG 태그 -->
 <meta property="og:type" content="restaurant.restaurant">
-<meta property="og:title" content="AHOEJUNG (아회정) — 청담 프라이빗 다이닝">
-<meta property="og:description" content="그 모임이 오늘, 리더들이 맛과 취향 그리고 삶을 나누는 프라이빗 다이닝 아회정으로 열립니다. 아회정으로 당신을 초대합니다.">
-<meta property="og:image" content="https://u1ahn.github.io/ahoejung-invite/img/hero.jpg">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="900">
+<meta property="og:title" content="AHOEJUNG(아회정) 초대장.">
+<meta property="og:description" content="이 시대를 이끄는 사람들을 위한 프라이빗 다이닝으로 초대합니다.">
+<meta property="og:image" content="https://u1ahn.github.io/ahoejung-invite/img/og-1209.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://u1ahn.github.io/ahoejung-invite/">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -28,7 +28,6 @@
     --green:#2F5D57;
     --mint:#A9D1CA;
     --mint-soft:#EAF2F0;
-    --gold:#C0A369;
     --white:#FFFFFF;
   }
   *{box-sizing:border-box;}
@@ -38,15 +37,15 @@
     color:var(--ink);
     background:var(--white);
     -webkit-font-smoothing:antialiased;
+    text-align:center;
     padding-bottom:84px; /* 하단 고정 버튼 공간 */
   }
   a{color:inherit;}
   img{max-width:100%;display:block;}
 
-  .wordmark{
-    font-family:'Cinzel', serif;
-    letter-spacing:.12em;
-  }
+  /* 영문은 Cinzel, 한글이 섞이면 한글만 Pretendard 로 표시 */
+  .wordmark, .cinzel{font-family:'Cinzel', 'Pretendard', serif;}
+  .wordmark{letter-spacing:.12em;}
 
   /* 1) 히어로 */
   .hero{position:relative;width:100%;}
@@ -58,73 +57,69 @@
     color:var(--white);
   }
   .hero .cap .brand{font-size:30px;}
-  .hero .cap .slogan{margin-top:8px;font-size:13px;letter-spacing:.08em;opacity:.92;}
+  .hero .cap .slogan{margin-top:10px;font-size:13px;letter-spacing:.1em;opacity:.95;}
 
   section{padding:40px 24px;max-width:560px;margin:0 auto;}
   h2{
     font-size:14px;color:var(--green);letter-spacing:.14em;
-    margin:0 0 16px;text-transform:uppercase;
+    margin:0 0 18px;text-transform:uppercase;
   }
 
-  /* 2) 브랜드 소개 */
-  .intro p{line-height:1.8;font-size:15px;color:var(--mute);margin:0 0 14px;}
-  .intro p:last-child{margin-bottom:0;}
-  .intro .invite{margin-top:24px;color:var(--ink);font-size:16px;}
-
-  /* 3) 갤러리 */
-  .gallery{background:var(--mint-soft);}
-  .gallery-grid{
-    display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+  /* 2) 사진 슬라이드 (좌우 스와이프, 확대 없음) */
+  .gallery{background:var(--mint-soft);max-width:none;}
+  .slider{position:relative;max-width:560px;margin:0 auto;}
+  .track{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:2px;
   }
-  .gallery-grid a:first-child{grid-column:1 / -1;}
-  .gallery-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px;}
-  .gallery-grid a:first-child img{aspect-ratio:16/10;}
-
-  /* 4) 이용 안내 */
-  .info dl{margin:0;}
-  .info .row{
-    display:flex;justify-content:space-between;gap:16px;
-    padding:14px 0;border-bottom:1px solid #E6E8EC;font-size:14px;
+  .track::-webkit-scrollbar{display:none;}
+  .slide{flex:0 0 100%;scroll-snap-align:center;}
+  .slide img{width:100%;aspect-ratio:3/4;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none;}
+  .nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:36px;height:36px;border:none;border-radius:50%;
+    background:rgba(255,255,255,.82);color:var(--ink);font-size:18px;line-height:36px;
+    cursor:pointer;padding:0;
   }
+  .nav.prev{left:10px;} .nav.next{right:10px;}
+  .nav[hidden]{display:none;}
+  .dots{display:flex;justify-content:center;gap:8px;margin-top:14px;}
+  .dots button{width:7px;height:7px;border-radius:50%;border:none;padding:0;background:#C9D6D3;cursor:pointer;}
+  .dots button.on{background:var(--ink);}
+
+  /* 3) 이용 안내 */
+  .info .row{padding:16px 0;border-bottom:1px solid #E6E8EC;font-size:14px;}
   .info .row:last-child{border-bottom:none;}
-  .info .row dt{color:var(--green);flex:0 0 auto;}
-  .info .row dd{margin:0;text-align:right;color:var(--mute);}
+  .info .row dt{color:var(--green);font-size:12px;letter-spacing:.06em;margin-bottom:6px;}
+  .info .row dd{margin:0;color:var(--mute);line-height:1.6;}
   .info .row dd .sub{display:block;margin-top:4px;font-size:12px;color:#7A7D82;}
 
-  /* 5) 위치 */
-  .location .addr-box{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    background:var(--mint-soft);border-radius:4px;padding:16px 18px;font-size:14px;
-  }
+  /* 4) 위치 */
+  .location .addr{font-size:14px;color:var(--mute);}
   .copy-btn{
-    flex:0 0 auto;border:1px solid var(--green);background:none;color:var(--green);
-    border-radius:4px;padding:6px 12px;font-size:12px;cursor:pointer;
+    margin-top:10px;border:1px solid var(--green);background:none;color:var(--green);
+    border-radius:4px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit;
   }
   .copy-btn.copied{background:var(--green);color:var(--white);}
   .map-btn{
-    display:block;text-align:center;margin-top:12px;padding:13px;
+    display:block;text-align:center;margin-top:14px;padding:13px;
     border:1px solid var(--ink);border-radius:4px;font-size:14px;text-decoration:none;
   }
 
-  /* 6) 주차 */
+  /* 5) 주차 */
   .parking p{font-size:14px;color:var(--mute);margin:0;}
 
-  /* 7) 문의 */
-  .contact{text-align:center;}
-  .contact .tel{
-    display:inline-block;font-size:20px;letter-spacing:.04em;color:var(--ink);
-    text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;
-  }
-  .contact p{font-size:13px;color:var(--mute);margin-top:10px;}
-
-  footer{padding:28px 24px 100px;text-align:center;font-size:11px;color:#A3A6AB;}
-
+  /* 6) 문의 (작게) */
+  .contact p{font-size:12px;color:#7A7D82;margin:0;line-height:1.8;}
+  .contact a{color:var(--green);text-decoration:none;border-bottom:1px solid #C9D6D3;}
   .kakao-share{
-    display:none;width:100%;margin-top:14px;padding:13px;border:none;border-radius:4px;
+    display:none;width:100%;margin-top:18px;padding:13px;border:none;border-radius:4px;
     background:#FEE500;color:#191919;font-size:14px;cursor:pointer;font-family:inherit;
   }
 
-  /* 8) 하단 고정 예약 버튼 */
+  footer{padding:28px 24px 100px;font-size:11px;color:#A3A6AB;}
+
+  /* 7) 하단 고정 예약 버튼 */
   .sticky-cta{
     position:fixed;left:0;right:0;bottom:0;z-index:20;
     padding:12px 16px calc(12px + env(safe-area-inset-bottom));
@@ -133,35 +128,34 @@
   .sticky-cta a{
     display:block;text-align:center;padding:15px;border-radius:4px;
     background:var(--ink);color:var(--white);font-size:15px;letter-spacing:.04em;
-    text-decoration:none;
+    text-decoration:none;max-width:560px;margin:0 auto;
   }
 </style>
 </head>
 <body>
 
   <div class="hero">
-    <img src="img/hero.jpg" alt="AHOEJUNG 아회정">
+    <img src="img/photo-1.jpg" alt="AHOEJUNG 아회정 입구">
     <div class="cap">
       <div class="brand wordmark">AHOEJUNG</div>
-      <div class="slogan">SHARED TASTE, DEEPER CONNECTIONS.</div>
+      <div class="slogan cinzel">SHARED TASTE, DEEPER CONNECTIONS.</div>
     </div>
   </div>
 
-  <section class="intro">
-    <h2>About</h2>
-    <p>아회는 조선시대 사대부와 지식인들이<br>취미와 풍류를 즐기며 서로의 관심사를 나누는<br>자유롭고 사적인 모임이었습니다.</p>
-    <p>그 모임이 오늘, 리더들이<br>맛과 취향 그리고 삶을 나누는<br>프라이빗 다이닝 아회정으로 열립니다.</p>
-    <p class="invite">아회정으로 당신을 초대합니다.</p>
-  </section>
-
   <section class="gallery">
     <h2>Space</h2>
-    <div class="gallery-grid" id="gallery"></div>
+    <div class="slider">
+      <div class="track" id="track"></div>
+      <button class="nav prev" id="prev" type="button" aria-label="이전 사진">‹</button>
+      <button class="nav next" id="next" type="button" aria-label="다음 사진">›</button>
+    </div>
+    <div class="dots" id="dots"></div>
   </section>
 
   <section class="info">
     <h2>Information</h2>
     <div class="row"><dt>룸</dt><dd>4인룸(최대 6인) · 8인룸(최대 10인)</dd></div>
+    <div class="row"><dt>룸별 최소 이용 금액</dt><dd>8인룸 150만원 · 4인룸 100만원<span class="sub">VAT 포함</span></dd></div>
     <div class="row"><dt>시간</dt><dd>18:00 – 22:00 (라스트오더 19:30)</dd></div>
     <div class="row"><dt>메뉴</dt><dd>제철 재료 셰프의 특선 코스</dd></div>
     <div class="row"><dt>가격</dt><dd>1인 250,000원 (VAT 포함)<span class="sub">주류 별도 및 필수 주문</span></dd></div>
@@ -169,22 +163,20 @@
 
   <section class="location">
     <h2>Location</h2>
-    <div class="addr-box">
-      <span id="addr">서울 강남구 도산대로96길 19-5 1층</span>
-      <button class="copy-btn" id="copyBtn" type="button">복사</button>
-    </div>
-    <a class="map-btn" href="https://naver.me/FnskvhX4" target="_blank" rel="noopener">네이버 지도에서 보기</a>
+    <div class="addr" id="addr">서울 강남구 도산대로96길 19-5 1층</div>
+    <button class="copy-btn" id="copyBtn" type="button">주소 복사</button>
+    <a class="map-btn" id="mapBtn" href="https://m.place.naver.com/restaurant/2075103141/home" target="_blank" rel="noopener">네이버 지도에서 보기</a>
   </section>
 
   <section class="parking">
     <h2>Parking</h2>
-    <p>무료 · 발렛 없음 · 매장 앞 주차</p>
+    <p>매장 앞 주차장 무료 사용. 발렛 없음</p>
   </section>
 
   <section class="contact">
     <h2>Contact</h2>
-    <a class="tel" href="tel:0507-1348-7905">0507-1348-7905</a>
-    <p>예약 문의 · 평일 운영시간 중 가능합니다</p>
+    <p>예약은 아래 ‘예약하기’에서 가능합니다.</p>
+    <p>전화 문의 <a href="tel:0507-1348-7905">0507-1348-7905</a></p>
     <button class="kakao-share" id="kakaoShare" type="button">카카오톡으로 초대장 보내기</button>
   </section>
 
@@ -194,8 +186,7 @@
     <a href="https://app.catchtable.co.kr/ct/shop/ahoejung?from=share&amp;type=DINING" target="_blank" rel="noopener">예약하기</a>
   </div>
 
-<!-- 카카오톡 공유(사진 카드 + '상세보기'·'예약하기' 버튼).
-     KAKAO_JS_KEY 에 카카오 디벨로퍼스 앱의 JavaScript 키를 넣으면 공유 버튼이 나타납니다. 비어 있으면 버튼은 숨겨집니다. -->
+<!-- 카카오톡 공유(사진 카드 + '상세보기'·'예약하기' 버튼) -->
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" crossorigin="anonymous"></script>
 <script>
   const KAKAO_JS_KEY = 'ec6ee90753f4daef06ccb58f2ca9b9fa';
@@ -209,10 +200,10 @@
       Kakao.Share.sendDefault({
         objectType: 'feed',
         content: {
-          title: 'AHOEJUNG (아회정) — 청담 프라이빗 다이닝',
-          description: 'SHARED TASTE, DEEPER CONNECTIONS. 청담 프라이빗 다이닝',
-          imageUrl: PAGE_URL + 'img/hero.jpg',
-          imageWidth: 1600, imageHeight: 900,
+          title: 'AHOEJUNG(아회정) 초대장.',
+          description: '이 시대를 이끄는 사람들을 위한 프라이빗 다이닝으로 초대합니다.',
+          imageUrl: PAGE_URL + 'img/og-1209.jpg',
+          imageWidth: 1200, imageHeight: 630,
           link: { mobileWebUrl: PAGE_URL, webUrl: PAGE_URL },
         },
         buttons: [
@@ -224,27 +215,63 @@
   }
 </script>
 <script>
-  // 사진 교체·추가: gallery.json 목록만 바꾸면 이 영역이 자동으로 갱신됩니다.
+  // 사진 슬라이드: gallery.json 목록만 바꾸면 사진이 교체·추가됩니다.
+  const track = document.getElementById('track'), dots = document.getElementById('dots');
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  let count = 0;
+  const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = i => track.scrollTo({ left: Math.max(0, Math.min(count - 1, i)) * track.clientWidth });
+  const sync = () => {
+    const i = idx();
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    prev.hidden = count < 2 || i === 0; next.hidden = count < 2 || i === count - 1;
+  };
   fetch('gallery.json').then(r => r.json()).then(list => {
-    const el = document.getElementById('gallery');
-    el.innerHTML = list.map(item =>
-      `<a href="${item.src}" target="_blank" rel="noopener"><img src="${item.src}" alt="${item.alt || ''}" loading="lazy"></a>`
-    ).join('');
+    count = list.length;
+    track.innerHTML = list.map(it => `<div class="slide"><img src="${it.src}" alt="${it.alt || ''}" loading="lazy" draggable="false"></div>`).join('');
+    dots.innerHTML = count > 1 ? list.map((_, k) => `<button type="button" aria-label="${k + 1}번 사진"></button>`).join('') : '';
+    [...dots.children].forEach((d, k) => d.addEventListener('click', () => go(k)));
+    sync();
   }).catch(() => {});
+  track.addEventListener('scroll', () => requestAnimationFrame(sync));
+  prev.addEventListener('click', () => go(idx() - 1));
+  next.addEventListener('click', () => go(idx() + 1));
 
   // 주소 복사
   document.getElementById('copyBtn').addEventListener('click', async () => {
     const btn = document.getElementById('copyBtn');
     const text = document.getElementById('addr').textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch (e) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
       const ta = document.createElement('textarea');
       ta.value = text; document.body.appendChild(ta); ta.select();
       document.execCommand('copy'); ta.remove();
     }
     btn.textContent = '복사됨'; btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('copied'); }, 1500);
+    setTimeout(() => { btn.textContent = '주소 복사'; btn.classList.remove('copied'); }, 1500);
+  });
+
+  // 네이버 지도: 앱이 있으면 네이버 지도 앱으로 바로, 없으면 네이버 지도 모바일 웹(플레이스 2075103141)
+  const PLACE = { lat: 37.5229873, lng: 127.0508274, name: 'AHOEJUNG 아회정' };
+  const WEB = 'https://m.place.naver.com/restaurant/2075103141/home';
+  const q = `place?lat=${PLACE.lat}&lng=${PLACE.lng}&name=${encodeURIComponent(PLACE.name)}&appname=${encodeURIComponent('https://u1ahn.github.io')}`;
+  document.getElementById('mapBtn').addEventListener('click', e => {
+    const ua = navigator.userAgent;
+    const android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
+    if (!android && !ios) return; // PC 는 웹 지도로 (기본 링크)
+    e.preventDefault();
+    if (android) {
+      location.href = `intent://${q}#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;S.browser_fallback_url=${encodeURIComponent(WEB)};end`;
+      return;
+    }
+    let left = false;
+    const onHide = () => { if (document.hidden) left = true; };
+    document.addEventListener('visibilitychange', onHide);
+    setTimeout(() => {
+      document.removeEventListener('visibilitychange', onHide);
+      if (!left && !document.hidden) location.href = WEB;
+    }, 1500);
+    location.href = `nmap://${q}`;
   });
 </script>
 </body>
