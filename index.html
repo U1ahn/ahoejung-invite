@@ -87,17 +87,27 @@
   .dots button{width:7px;height:7px;border-radius:50%;border:none;padding:0;background:#C9D6D3;cursor:pointer;}
   .dots button.on{background:var(--ink);}
 
-  /* 3) 이용 안내 */
-  .info .row{padding:16px 0;border-bottom:1px solid #E6E8EC;font-size:14px;}
+  /* 소개 */
+  .intro p{line-height:1.8;font-size:15px;color:var(--mute);margin:0 0 14px;}
+  .intro .invite{margin:24px 0 0;color:var(--ink);font-size:16px;}
+
+  /* 3) 이용 안내 (표 형식: 왼쪽 항목, 오른쪽 내용) */
+  .info .row{
+    display:flex;justify-content:space-between;gap:16px;text-align:left;
+    padding:14px 0;border-bottom:1px solid #E6E8EC;font-size:14px;
+  }
   .info .row:last-child{border-bottom:none;}
-  .info .row dt{color:var(--green);font-size:12px;letter-spacing:.06em;margin-bottom:6px;}
-  .info .row dd{margin:0;color:var(--mute);line-height:1.6;}
+  .info .row dt{color:var(--green);flex:0 0 auto;}
+  .info .row dd{margin:0;text-align:right;color:var(--mute);}
   .info .row dd .sub{display:block;margin-top:4px;font-size:12px;color:#7A7D82;}
 
   /* 4) 위치 */
-  .location .addr{font-size:14px;color:var(--mute);}
+  .location .addr-box{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;
+    background:var(--mint-soft);border-radius:4px;padding:16px 18px;font-size:14px;color:var(--mute);
+  }
   .copy-btn{
-    margin-top:10px;border:1px solid var(--green);background:none;color:var(--green);
+    flex:0 0 auto;border:1px solid var(--green);background:none;color:var(--green);
     border-radius:4px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit;
   }
   .copy-btn.copied{background:var(--green);color:var(--white);}
@@ -110,7 +120,8 @@
   .parking p{font-size:14px;color:var(--mute);margin:0;}
 
   /* 6) 문의 (작게) */
-  .contact p{font-size:12px;color:#7A7D82;margin:0;line-height:1.8;}
+  .contact p{font-size:13px;color:#7A7D82;margin:0;line-height:1.8;}
+  .contact .tel-num{font-size:15px;color:var(--mute);font-weight:600;letter-spacing:.02em;margin:2px 0 4px;}
   .contact a{color:var(--green);text-decoration:none;border-bottom:1px solid #C9D6D3;}
   .kakao-share{
     display:none;width:100%;margin-top:18px;padding:13px;border:none;border-radius:4px;
@@ -118,6 +129,7 @@
   }
 
   footer{padding:28px 24px 100px;font-size:11px;color:#A3A6AB;}
+  footer img{width:120px;height:auto;margin:0 auto 10px;opacity:.85;}
 
   /* 7) 하단 고정 예약 버튼 */
   .sticky-cta{
@@ -142,6 +154,12 @@
     </div>
   </div>
 
+  <section class="intro">
+    <p>아회는 조선시대 사대부와 지식인들이<br>취미와 풍류를 즐기며 서로의 관심사를 나누는<br>자유롭고 사적인 모임이었습니다.</p>
+    <p>그 모임이 오늘, 리더들이<br>맛과 취향 그리고 삶을 나누는<br>프라이빗 다이닝 아회정으로 열립니다.</p>
+    <p class="invite">아회정으로 당신을 초대합니다.</p>
+  </section>
+
   <section class="gallery">
     <h2>Space</h2>
     <div class="slider">
@@ -154,17 +172,19 @@
 
   <section class="info">
     <h2>Information</h2>
-    <div class="row"><dt>룸</dt><dd>4인룸(최대 6인) · 8인룸(최대 10인)</dd></div>
-    <div class="row"><dt>룸별 최소 이용 금액</dt><dd>8인룸 150만원 · 4인룸 100만원<span class="sub">VAT 포함</span></dd></div>
     <div class="row"><dt>시간</dt><dd>18:00 – 22:00 (라스트오더 19:30)</dd></div>
     <div class="row"><dt>메뉴</dt><dd>제철 재료 셰프의 특선 코스</dd></div>
     <div class="row"><dt>가격</dt><dd>1인 250,000원 (VAT 포함)<span class="sub">주류 별도 및 필수 주문</span></dd></div>
+    <div class="row"><dt>룸</dt><dd>4인룸(최대 6인) · 8인룸(최대 10인)</dd></div>
+    <div class="row"><dt>룸별 최소 이용 금액</dt><dd>8인룸 150만원 · 4인룸 100만원<span class="sub">VAT 포함</span></dd></div>
   </section>
 
   <section class="location">
     <h2>Location</h2>
-    <div class="addr" id="addr">서울 강남구 도산대로96길 19-5 1층</div>
-    <button class="copy-btn" id="copyBtn" type="button">주소 복사</button>
+    <div class="addr-box">
+      <span id="addr">서울 강남구 도산대로96길 19-5 1층</span>
+      <button class="copy-btn" id="copyBtn" type="button">복사</button>
+    </div>
     <a class="map-btn" id="mapBtn" href="https://m.place.naver.com/restaurant/2075103141/home" target="_blank" rel="noopener">네이버 지도에서 보기</a>
   </section>
 
@@ -176,12 +196,16 @@
   <section class="contact">
     <h2>Contact</h2>
     <p>예약은 아래 ‘예약하기’에서 가능합니다.</p>
-    <p>문의는 문자 또는 전화로 가능합니다 · 0507-1348-7905</p>
+    <p>문의는 문자 또는 전화로 가능합니다</p>
+    <p class="tel-num">0507-1348-7905</p>
     <p><a href="sms:050713487905">문자 문의</a> &nbsp;·&nbsp; <a href="tel:0507-1348-7905">전화</a></p>
     <button class="kakao-share" id="kakaoShare" type="button">카카오톡으로 초대장 보내기</button>
   </section>
 
-  <footer>AHOEJUNG · 서울 강남구 도산대로96길 19-5 1층</footer>
+  <footer>
+    <img src="img/logo.png" alt="AHOEJUNG">
+    <div>서울 강남구 도산대로96길 19-5 1층</div>
+  </footer>
 
   <div class="sticky-cta">
     <a href="https://app.catchtable.co.kr/ct/shop/ahoejung?from=share&amp;type=DINING" target="_blank" rel="noopener">예약하기</a>
@@ -249,7 +273,7 @@
       document.execCommand('copy'); ta.remove();
     }
     btn.textContent = '복사됨'; btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = '주소 복사'; btn.classList.remove('copied'); }, 1500);
+    setTimeout(() => { btn.textContent = '복사'; btn.classList.remove('copied'); }, 1500);
   });
 
   // 네이버 지도: 앱이 있으면 네이버 지도 앱으로 바로, 없으면 네이버 지도 모바일 웹(플레이스 2075103141)
