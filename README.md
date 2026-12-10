@@ -12,6 +12,16 @@
    카카오톡 미리보기는 캐시돼 있어 재공유 시 반영이 늦을 수 있음 —
    필요하면 카카오 디버거로 캐시를 지운다: https://developers.kakao.com/tool/clear/og
 
+## 셰프 소개 · 요리 사진 (내용이 들어가면 자동 표시)
+
+- `chef.json`: `name`을 채우면 'Chef' 섹션이 나타난다. `role`(직함), `photo`(예: img/chef.jpg), `bio`(문단 배열)는 있는 것만 표시.
+- `dishes.json`: `gallery.json`과 같은 형식 `[{"src":"img/dish-1.jpg","alt":"..."}]`. 비어 있으면 'Cuisine' 섹션은 숨김.
+
+## 서체
+
+소개 글만 전남교육바른체(fonts/, 원본 woff2 그대로, 라이선스 fonts/LICENSE.txt). 서브셋하지 않으므로 문안이 바뀌어도 다시 만들 필요 없음.
+나머지는 Pretendard, 영문 워드마크·슬로건은 Cinzel.
+
 ## 배포
 
 `main` 브랜치에 push하면 GitHub Pages가 자동 반영된다 (몇 분 소요).
