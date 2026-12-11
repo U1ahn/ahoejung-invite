@@ -1,6 +1,7 @@
 [
-  { "src": "img/photo-2.jpg", "alt": "아회정 프라이빗 룸" },
-  { "src": "img/photo-3.jpg", "alt": "아회정 프라이빗 룸 — 테이블 세팅" },
-  { "src": "img/photo-4.jpg", "alt": "AHOEJUNG 메뉴 카드가 놓인 접시 세팅" },
-  { "src": "img/photo-5.jpg", "alt": "유리잔 선반이 있는 복도" }
+  {"src": "img/photo-2.jpg", "alt": "아회정 프라이빗 룸"},
+  {"src": "img/photo-6.jpg", "alt": "아회정 프라이빗 룸 — 작은 방"},
+  {"src": "img/photo-3.jpg", "alt": "아회정 프라이빗 룸 — 테이블 세팅"},
+  {"src": "img/photo-4.jpg", "alt": "AHOEJUNG 메뉴 카드가 놓인 접시 세팅"},
+  {"src": "img/photo-5.jpg", "alt": "유리잔 선반이 있는 복도"}
 ]
