@@ -14,12 +14,12 @@
     });
   }
   window.ahoeStat = hit;
-  var page = document.documentElement.getAttribute('data-stat-page') || 'pv';
+  var page = document.documentElement.getAttribute('data-stat-page') || 'visit';
   hit(page);
-  if (page === 'pv') {
-    if (q.get('src') === 'kakao') hit('pv_kakao');
+  if (page === 'visit') {
+    if (q.get('src') === 'kakao') hit('visit_kakao');
     try {
-      if (!localStorage.getItem('ahoe_uv')) { localStorage.setItem('ahoe_uv', '1'); hit('uv'); }
+      if (!localStorage.getItem('ahoe_uv')) { localStorage.setItem('ahoe_uv', '1'); hit('visitor'); }
     } catch (e) {}
   }
   document.addEventListener('click', function (e) {

@@ -38,7 +38,7 @@
 <script>
   const q = new URLSearchParams(location.search);
   const NS = q.get('statns') === 'test' ? 'ahoejung-inv1211-test' : 'ahoejung-inv1211';
-  const M = [['pv','방문'],['uv','방문자'],['pv_kakao','카톡카드 방문'],['share_kakao','카톡 공유'],['reserve','예약(페이지)'],['reserve_card','예약(카드)'],['map','지도'],['tel','전화'],['sms','문자']];
+  const M = [['visit','방문'],['visitor','방문자'],['visit_kakao','카톡카드 방문'],['share_kakao','카톡 공유'],['reserve','예약(페이지)'],['reserve_card','예약(카드)'],['map','지도'],['tel','전화'],['sms','문자']];
   const get = k => fetch(`https://abacus.jasoncameron.dev/get/${NS}/${k}`, {cache:'no-store'}).then(r => r.ok ? r.json() : {value:0}).then(j => Math.max(0, j.value || 0)).catch(() => 0);
   function days() {
     const out = [], start = Date.UTC(2026, 11, 11), now = Date.now() + 9*3600e3;
