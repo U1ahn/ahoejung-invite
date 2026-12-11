@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "src": "img/dish/dish-01.jpg",
+  "alt": "아회정 코스 요리"
+ },
+ {
+  "src": "img/dish/dish-02.jpg",
+  "alt": "아회정 코스 요리"
+ },
+ {
+  "src": "img/dish/dish-03.jpg",
+  "alt": "아회정 코스 요리"
+ },
+ {
+  "src": "img/dish/dish-04.jpg",
+  "alt": "아회정 코스 요리"
+ },
+ {
+  "src": "img/dish/dish-05.jpg",
+  "alt": "아회정 코스 요리"
+ },
+ {
+  "src": "img/dish/dish-06.jpg",
+  "alt": "아회정 코스 요리"
+ }
+]
