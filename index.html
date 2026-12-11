@@ -102,9 +102,8 @@
   .chef p.bio{line-height:1.8;font-size:14px;color:var(--mute);margin:0 0 10px;}
   .dishes{background:var(--mint-soft);max-width:none;}
   .dishes .cap{margin:12px 0 0;font-size:13px;color:var(--mute);min-height:1em;}
-  /* 요리 사진: 음식이 가운데 오도록 정원(원형) 크롭 · ?dish=square 로 정사각 비교 */
-  .dishes .slide img{width:78%;aspect-ratio:1/1;margin:8px auto;display:block;border-radius:50%;object-fit:cover;}
-  body.dish-square .dishes .slide img{border-radius:0;}
+  /* 요리 사진: 그릇이 가운데 오도록 정사각 크롭 */
+  .dishes .slide img{width:100%;aspect-ratio:1/1;display:block;object-fit:cover;}
 
   /* 3) 이용 안내 (표 형식: 왼쪽 항목, 오른쪽 내용) */
   .info .row{
@@ -303,7 +302,6 @@
     prev.addEventListener('click', () => go(idx() - 1));
     next.addEventListener('click', () => go(idx() + 1));
   }
-  if (new URLSearchParams(location.search).get('dish') === 'square') document.body.classList.add('dish-square');
   slider('gallery.json', ['track', 'dots', 'prev', 'next']);
   slider('dishes.json', ['dTrack', 'dDots', 'dPrev', 'dNext'], document.getElementById('dishes'));
 
