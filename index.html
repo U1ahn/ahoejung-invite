@@ -102,6 +102,9 @@
   .chef p.bio{line-height:1.8;font-size:14px;color:var(--mute);margin:0 0 10px;}
   .dishes{background:var(--mint-soft);max-width:none;}
   .dishes .cap{margin:12px 0 0;font-size:13px;color:var(--mute);min-height:1em;}
+  /* 요리 사진: 음식이 가운데 오도록 정원(원형) 크롭 · ?dish=square 로 정사각 비교 */
+  .dishes .slide img{width:78%;aspect-ratio:1/1;margin:8px auto;display:block;border-radius:50%;object-fit:cover;}
+  body.dish-square .dishes .slide img{border-radius:0;}
 
   /* 3) 이용 안내 (표 형식: 왼쪽 항목, 오른쪽 내용) */
   .info .row{
@@ -174,6 +177,16 @@
     <p class="invite">아회정으로 당신을 초대합니다.</p>
   </section>
 
+  <section class="dishes" id="dishes" hidden>
+    <h2>Cuisine</h2>
+    <div class="slider">
+      <div class="track" id="dTrack"></div>
+      <button class="nav prev" id="dPrev" type="button" aria-label="이전 사진">‹</button>
+      <button class="nav next" id="dNext" type="button" aria-label="다음 사진">›</button>
+    </div>
+    <div class="dots" id="dDots"></div>
+  </section>
+
   <section class="gallery">
     <h2>Space</h2>
     <div class="slider">
@@ -187,16 +200,6 @@
   <section class="chef" id="chef" hidden>
     <h2>Chef</h2>
     <div id="chefBody"></div>
-  </section>
-
-  <section class="dishes" id="dishes" hidden>
-    <h2>Cuisine</h2>
-    <div class="slider">
-      <div class="track" id="dTrack"></div>
-      <button class="nav prev" id="dPrev" type="button" aria-label="이전 사진">‹</button>
-      <button class="nav next" id="dNext" type="button" aria-label="다음 사진">›</button>
-    </div>
-    <div class="dots" id="dDots"></div>
   </section>
 
   <section class="info">
@@ -220,7 +223,8 @@
 
   <section class="parking">
     <h2>Parking</h2>
-    <p>매장 앞 주차장 무료 사용. 발렛 없음</p>
+    <p>매장 앞 주차장 무료 사용. 발렛 없음.</p>
+    <p>만차 시 매장 옆 신세계 주차장의 아회정 자리에 주차 가능 (매장에 인증 필요)</p>
   </section>
 
   <section class="contact">
@@ -290,7 +294,7 @@
       count = list.length;
       if (!count) return;
       if (section) section.hidden = false;
-      track.innerHTML = list.map(it => `<div class="slide"><img src="${it.src}" alt="${it.alt || ''}" loading="lazy" draggable="false"></div>`).join('');
+      track.innerHTML = list.map(it => `<div class="slide"><img src="${it.src}" alt="${it.alt || ''}"${it.pos ? ` style="object-position:${it.pos}"` : ''} loading="lazy" draggable="false"></div>`).join('');
       dots.innerHTML = count > 1 ? list.map((_, k) => `<button type="button" aria-label="${k + 1}번 사진"></button>`).join('') : '';
       [...dots.children].forEach((d, k) => d.addEventListener('click', () => go(k)));
       sync();
@@ -299,6 +303,7 @@
     prev.addEventListener('click', () => go(idx() - 1));
     next.addEventListener('click', () => go(idx() + 1));
   }
+  if (new URLSearchParams(location.search).get('dish') === 'square') document.body.classList.add('dish-square');
   slider('gallery.json', ['track', 'dots', 'prev', 'next']);
   slider('dishes.json', ['dTrack', 'dDots', 'dPrev', 'dNext'], document.getElementById('dishes'));
 
