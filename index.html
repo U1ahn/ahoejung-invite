@@ -249,6 +249,7 @@
 <script>
   const KAKAO_JS_KEY = 'ec6ee90753f4daef06ccb58f2ca9b9fa';
   const PAGE_URL = 'https://u1ahn.github.io/ahoejung-invite/';
+  const CARD_URL = PAGE_URL + '?src=kakao'; // 카드로 들어온 방문을 따로 셈
   const RESERVE_URL = PAGE_URL + 'reserve.html'; // 카카오 버튼은 등록 도메인만 허용 → 중계 페이지에서 캐치테이블로 이동
   if (KAKAO_JS_KEY && window.Kakao) {
     if (!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY);
@@ -262,10 +263,10 @@
           description: '이 시대를 이끄는 사람들을 위한 프라이빗 다이닝으로 초대합니다.',
           imageUrl: PAGE_URL + 'img/og-1209v.jpg',
           imageWidth: 800, imageHeight: 1067,
-          link: { mobileWebUrl: PAGE_URL, webUrl: PAGE_URL },
+          link: { mobileWebUrl: CARD_URL, webUrl: CARD_URL },
         },
         buttons: [
-          { title: '상세보기', link: { mobileWebUrl: PAGE_URL, webUrl: PAGE_URL } },
+          { title: '상세보기', link: { mobileWebUrl: CARD_URL, webUrl: CARD_URL } },
           { title: '예약하기', link: { mobileWebUrl: RESERVE_URL, webUrl: RESERVE_URL } },
         ],
       });
@@ -353,5 +354,6 @@
     location.href = `nmap://${q}`;
   });
 </script>
+<script src="stat.js?v=1"></script>
 </body>
 </html>

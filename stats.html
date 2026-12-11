@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AHOEJUNG 초대장 집계</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+  body{font-family:Pretendard,-apple-system,sans-serif;color:#1F3D3A;margin:0;padding:24px 16px 48px;background:#f7f8f8}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{font-size:13px;color:#6b7a78;margin:0 0 20px}
+  .wrap{max-width:720px;margin:0 auto}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+  th,td{padding:9px 8px;border-bottom:1px solid #e6e8ec;text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:#A9D1CA;color:#1F3D3A;font-weight:700}
+  tr.total td{font-weight:700;background:#eef6f4}
+  .scroll{overflow-x:auto;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .note{font-size:12px;color:#6b7a78;line-height:1.7;margin-top:16px}
+  button{margin:0 0 14px;padding:8px 14px;border:1px solid #1F3D3A;background:#fff;color:#1F3D3A;border-radius:6px;font:inherit;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AHOEJUNG 온라인 초대장 집계</h1>
+  <p class="sub" id="sub">불러오는 중…</p>
+  <button id="reload" type="button">새로고침</button>
+  <div class="scroll"><table id="t"><thead></thead><tbody></tbody></table></div>
+  <p class="note">
+    · 집계 시작: 2026-12-11 18:45 무렵(이전 방문은 기록 없음) · 날짜는 한국 시간 기준<br>
+    · 방문 = 페이지가 열린 횟수 / 방문자 = 기기(브라우저)당 1번만 셈<br>
+    · 카톡카드 방문 = 카톡 공유 카드(상세보기)로 들어온 방문 · 카톡 공유 = '카카오톡으로 초대장 보내기' 버튼 누른 수(실제 전송 수와 다를 수 있음)<br>
+    · 예약(페이지) = 초대장 안 '예약하기' 클릭 · 예약(카드) = 카톡 카드의 '예약하기' 클릭<br>
+    · 링크를 직접 복사해 보낸 경우는 공유 수에 잡히지 않고, 받은 사람이 열면 방문에만 잡힙니다.
+  </p>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const NS = q.get('statns') === 'test' ? 'ahoejung-inv1211-test' : 'ahoejung-inv1211';
+  const M = [['pv','방문'],['uv','방문자'],['pv_kakao','카톡카드 방문'],['share_kakao','카톡 공유'],['reserve','예약(페이지)'],['reserve_card','예약(카드)'],['map','지도'],['tel','전화'],['sms','문자']];
+  const get = k => fetch(`https://abacus.jasoncameron.dev/get/${NS}/${k}`, {cache:'no-store'}).then(r => r.ok ? r.json() : {value:0}).then(j => Math.max(0, j.value || 0)).catch(() => 0);
+  function days() {
+    const out = [], start = Date.UTC(2026, 11, 11), now = Date.now() + 9*3600e3;
+    for (let t = start; t <= now; t += 86400e3) out.push(new Date(t).toISOString().slice(0,10));
+    return out.reverse().slice(0, 31);
+  }
+  async function load() {
+    document.getElementById('sub').textContent = '불러오는 중…';
+    const ds = days();
+    const thead = document.querySelector('#t thead'), tbody = document.querySelector('#t tbody');
+    thead.innerHTML = '<tr><th>날짜</th>' + M.map(m => `<th>${m[1]}</th>`).join('') + '</tr>';
+    const total = await Promise.all(M.map(m => get(m[0])));
+    const rows = await Promise.all(ds.map(d => Promise.all(M.map(m => get(m[0] + '-' + d.replace(/-/g,''))))));
+    tbody.innerHTML = '<tr class="total"><td>전체</td>' + total.map(v => `<td>${v}</td>`).join('') + '</tr>' +
+      ds.map((d, i) => `<tr><td>${d.slice(5).replace('-', '/')}</td>` + rows[i].map(v => `<td>${v}</td>`).join('') + '</tr>').join('');
+    document.getElementById('sub').textContent = '마지막 확인: ' + new Date().toLocaleString('ko-KR') + (NS.endsWith('test') ? ' · 테스트 칸' : '');
+  }
+  document.getElementById('reload').onclick = load;
+  load();
+</script>
+</body>
+</html>
