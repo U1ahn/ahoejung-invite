@@ -133,6 +133,17 @@
 
   /* 5) 주차 */
   .parking p{font-size:14px;color:var(--mute);margin:0;}
+  .parking details{border-bottom:1px solid #E6E8EC;text-align:left;}
+  .parking details:last-of-type{border-bottom:none;}
+  .parking summary{
+    list-style:none;cursor:pointer;padding:14px 0;font-size:14px;color:var(--green);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .parking summary::-webkit-details-marker{display:none;}
+  .parking summary::after{content:'사진 보기 +';font-size:12px;color:#7A7D82;}
+  .parking details[open] summary::after{content:'접기 −';}
+  .parking details p{margin:0 0 10px;}
+  .parking details img{width:100%;height:auto;display:block;border-radius:4px;margin:0 0 16px;}
 
   /* 6) 문의 (작게) */
   .contact p{font-size:13px;color:#7A7D82;margin:0;line-height:1.8;}
@@ -173,7 +184,7 @@
   <section class="intro">
     <p>아회는 조선시대 사대부와 지식인들이<br>취미와 풍류를 즐기며 서로의 관심사를 나누는<br>자유롭고 사적인 모임이었습니다.</p>
     <p>오늘날 리더들의 맛과 취향 그리고<br>삶을 나누는 프라이빗 다이닝 아회정으로<br>그 모임이 다시 열립니다.</p>
-    <p class="invite">아회정으로 초대합니다.</p>
+    <p class="invite">한 해를 마무리하는 중요한 연말 모임<br>가장 오래 기억될 자리로 아회정에서 여세요.</p>
   </section>
 
   <section class="dishes" id="dishes" hidden>
@@ -222,8 +233,16 @@
 
   <section class="parking">
     <h2>Parking</h2>
-    <p>매장 앞 주차장 무료 사용. 발렛 없음.</p>
-    <p>만차 시 매장 옆 신세계 주차장의 아회정 자리에 주차 가능<br>(매장 인증 필요)</p>
+    <details>
+      <summary>1) 매장 앞 주차장 이용</summary>
+      <p>매장 앞 주차장 무료 사용. 발렛 없음.</p>
+      <img src="img/parking-front.jpg" alt="매장 앞 주차장 안내 사진" loading="lazy">
+    </details>
+    <details>
+      <summary>2) 매장 좌측 주차장 이용</summary>
+      <p>만차 시 매장 좌측 신세계 주차장의 아회정 자리에 주차 가능.<br>신세계 주차장 이용 시 매장에 차량번호를 말씀해 주세요.</p>
+      <img src="img/parking-left.jpg" alt="매장 좌측 신세계 주차장 안내 사진" loading="lazy">
+    </details>
   </section>
 
   <section class="contact">
